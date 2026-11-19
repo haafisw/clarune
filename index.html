@@ -2,61 +2,250 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clarune Support</title>
-<meta name="description" content="Help with Clarune: Ad Blocker for Safari — setup, common questions and how to get in touch.">
-<link rel="stylesheet" href="style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%20100%20100%22%20aria-hidden%3D%22true%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232A2D34%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230E0F12%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22b%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238C98FF%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234F5FF5%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M75.5%2020.3A40%2040%200%200%200%2019.3%2075.5Z%22%20fill%3D%22url%28%23a%29%22%20transform%3D%22translate%28-3%20-3%29%22/%3E%3Cpath%20d%3D%22M24.5%2079.7A40%2040%200%200%200%2080.7%2024.5Z%22%20fill%3D%22url%28%23b%29%22%20transform%3D%22translate%284%204%29%22/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clarune: Ad blocking, without the noise</title>
+<meta name="description" content="Clarune blocks ads, trackers and pop-ups in Safari on iPhone and Mac — and leaves every site's design intact. Private by design: nothing leaves your device.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#060608" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Clarune: Ad blocking, without the noise">
+<meta property="og:description" content="Ads, trackers and pop-ups — gone from Safari. Every site still works.">
+<meta property="og:image" content="https://haafisw.github.io/clarune/assets/mac.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232A2D34%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230E0F12%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22b%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238C98FF%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234F5FF5%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M75.5%2020.3A40%2040%200%200%200%2019.3%2075.5Z%22%20fill%3D%22url(%23a)%22%20transform%3D%22translate(-3%20-3)%22/%3E%3Cpath%20d%3D%22M24.5%2079.7A40%2040%200%200%200%2080.7%2024.5Z%22%20fill%3D%22url(%23b)%22%20transform%3D%22translate(4%204)%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<main>
-<header>
-  <a href="./"><svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A2D34"/><stop offset="1" stop-color="#0E0F12"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C98FF"/><stop offset="1" stop-color="#4F5FF5"/></linearGradient></defs><path d="M75.5 20.3A40 40 0 0 0 19.3 75.5Z" fill="url(#a)" transform="translate(-3 -3)"/><path d="M24.5 79.7A40 40 0 0 0 80.7 24.5Z" fill="url(#b)" transform="translate(4 4)"/></svg> Clarune</a>
-  <nav><a href="./" aria-current="page">Support</a><a href="privacy.html">Privacy</a></nav>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark split" style="width:26px;height:26px"><i class="a"></i><i class="b"></i></span>Clarune</a>
+    <nav class="nav-links">
+      <a href="#how">How it works</a><a href="#features">Features</a><a href="#mac">Mac</a><a href="#premium">Premium</a><a href="#support">Support</a>
+    </nav>
+    <a class="btn btn-ink btn-sm" href="#premium">Get Clarune</a>
+  </div>
 </header>
-<h1>Support</h1>
-<p class="lede">Help with Clarune: Ad Blocker for Safari.</p>
 
-<div class="card">
-  <h2>Turn Clarune on</h2>
-  <p>Open Clarune and tap <strong>Turn on in Safari</strong> — it opens the right page in Settings. Or go to <strong>Settings ▸ Apps ▸ Safari ▸ Extensions</strong> and switch on Clarune — Ads, Cosmetic and Privacy. For YouTube video ads, also turn on Clarune Video and set youtube.com to <strong>Allow</strong>.</p>
-</div>
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="rings" aria-hidden="true" style="top:250px">
+      <span style="width:220px;height:220px"></span><span style="width:340px;height:340px;animation-delay:.6s"></span><span style="width:480px;height:480px;animation-delay:1.2s"></span>
+    </div>
+    <div class="wrap">
+      <span class="mark" id="heroMark"><i class="a"></i><i class="b"></i></span>
+      <h1 class="display words" data-words>Ad blocking, without the <span class="accent">noise.</span></h1>
+      <p class="lede rv" style="--d:.35s">Clarune removes ads, trackers and pop-ups from Safari on iPhone and Mac — and leaves every site exactly as it was designed.</p>
+      <div class="cta rv" style="--d:.5s">
+        <a class="btn btn-ink" href="#premium"><svg width="16" height="18" viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M13.3 9.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.9-.9-3.1-.8C3.7 4.4 2.2 5.3 1.4 6.8c-1.7 2.9-.4 7.2 1.2 9.6.8 1.2 1.7 2.4 2.9 2.4 1.2-.1 1.6-.8 3-.8s1.8.8 3.1.7c1.3 0 2.1-1.2 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7 0 0-2.5-1-2.5-4.1zM11 2.6c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z"/></svg>Coming soon to the App Store</a>
+        <a class="btn btn-ghost" href="#how">See how it works <span class="arr">→</span></a>
+      </div>
+      <p class="note rv" style="--d:.6s">Free to start · For iPhone and Mac · Nothing leaves your device</p>
+    </div>
 
-<div class="card">
-  <h2>Common questions</h2>
-  <details>
-    <summary>A website looks broken.</summary>
-    <p>Open Clarune ▸ Websites ▸ +, add the site and choose <strong>Paused</strong>. Reload the page in Safari. If that fixes it, please report the site so it can be fixed for everyone.</p>
-  </details>
-  <details>
-    <summary>I still see ads on a site.</summary>
-    <p>Make sure all three Clarune extensions are on in Safari’s settings, then pull down on Clarune’s Protection tab to update filters. Some sites build ads into their own content; report those so they can be added.</p>
-  </details>
-  <details>
-    <summary>Ads still play on Twitch.</summary>
-    <p>Twitch inserts its ads into the live video stream itself, so no Safari blocker can remove them. Clarune tidies the page around the stream.</p>
-  </details>
-  <details>
-    <summary>Clarune says “Almost protected”.</summary>
-    <p>Your rules are ready, but Safari hasn’t been allowed to use them yet. Tap <strong>Turn on in Safari</strong> on the Protection tab.</p>
-  </details>
-  <details>
-    <summary>How do I restore Premium on a new iPhone?</summary>
-    <p>Open Clarune ▸ Settings ▸ Clarune Premium and tap <strong>Restore</strong>. Use the same Apple Account you bought it with.</p>
-  </details>
-  <details>
-    <summary>Does Clarune see my browsing?</summary>
-    <p>No. Blocking runs inside Safari, and Clarune never learns which sites you visit. Read the <a href="privacy.html">Privacy Policy</a>.</p>
-  </details>
-</div>
+    <div class="stage" id="stage">
+      <div class="phone p-left" data-par="-0.10" data-img="assets/3-youtube.jpg"></div>
+      <div class="phone p-center" data-par="0" data-img="assets/1-protect.jpg"></div>
+      <div class="phone p-right dark" data-par="-0.10" data-img="assets/5-dark.jpg"></div>
+      <div class="chip" data-par="-0.22" style="left:calc(50% - 470px);top:470px">
+        <span class="ico pos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+        <span><b>146,000+ rules</b><small>Active in Safari</small></span>
+      </div>
+      <div class="chip" data-par="-0.30" style="left:calc(50% + 230px);top:300px">
+        <span class="ico peri"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+        <span><b>YouTube ads skipped</b><small>Pre-rolls and mid-rolls</small></span>
+      </div>
+    </div>
+  </section>
 
-<div class="card" id="contact">
-  <h2>Contact</h2>
-  <p class="muted">Found a broken site or have an idea? Open an issue — include the site address and what you saw.</p>
-  <a class="button" href="https://github.com/haafisw/clarune/issues/new">Get in touch</a>
-  <p class="small" style="margin-top:12px">Or use <strong>Settings ▸ Report a broken site</strong> inside the app.</p>
-</div>
-<footer><p class="small">© 2026 Clarune · Ad blocking for Safari, without the noise.</p></footer>
+  <!-- Film -->
+  <section class="film-sec" id="film">
+    <div class="film" id="film-frame">
+      <video id="filmVideo" src="assets/clarune-film.mp4" poster="assets/clarune-film.jpg" muted loop playsinline preload="metadata"></video>
+      <button class="sound" id="soundBtn" aria-label="Turn sound on">
+        <svg id="sndOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
+        <svg id="sndOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg>
+      </button>
+    </div>
+    <p class="film-cap rv">The Clarune film · 15 seconds</p>
+  </section>
+
+  <!-- Story: the noise disappears as you scroll -->
+  <section class="story" id="how">
+    <div class="pin">
+      <div>
+        <p class="eyebrow rv">How it works</p>
+        <h2 class="display rv" style="--d:.1s">Watch the noise <span class="accent">disappear.</span></h2>
+        <p class="lede rv" style="--d:.2s;margin-top:22px">Clarune compiles more than 146,000 filter rules into Safari's own content blockers. Ads never load, pages get lighter, and the layout stays clean — not broken.</p>
+        <div class="count rv" style="--d:.3s">
+          <div><b id="cAds">0</b><span>Ads removed</span></div>
+          <div><b id="cTrk">0</b><span>Trackers stopped</span></div>
+          <div><b id="cKb">0 KB</b><span>Data saved</span></div>
+        </div>
+      </div>
+      <div class="browser rv" style="--d:.15s">
+        <div class="bar"><i></i><i></i><i></i><div class="url"><svg width="10" height="12" viewBox="0 0 12 15"><rect x="1" y="6.5" width="10" height="8" rx="2.2" fill="currentColor"/><path d="M3.4 6.6V4.5a2.6 2.6 0 015.2 0v2.1" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>northwind.news</div></div>
+        <div class="page" id="page">
+          <div class="ad banner" data-at=".12">ADVERTISEMENT</div>
+          <div class="pg-title"></div>
+          <div class="pg-line" style="width:92%"></div><div class="pg-line" style="width:84%"></div>
+          <div class="pg-hero"></div>
+          <div class="ad box" data-at=".32">SPONSORED</div>
+          <div class="pg-line" style="width:96%"></div><div class="pg-line" style="width:78%"></div><div class="pg-line" style="width:88%"></div>
+          <div class="ad banner" data-at=".48">ADVERTISEMENT</div>
+          <div class="pg-line" style="width:90%"></div><div class="pg-line" style="width:70%"></div>
+          <div class="ad pop" data-at=".62"><em>Don't miss out!</em><span style="color:#6b6e76;font-weight:500;letter-spacing:0">Subscribe for 50% off</span><span class="btn-fake">SIGN ME UP</span></div>
+          <div class="ad cookie" data-at=".78"><span>We value your privacy 🍪</span><span style="background:#5b6cff;padding:8px 14px;border-radius:8px">Accept all</span></div>
+          <div class="shield" id="shield"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="sec" id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow rv">Features</p>
+        <h2 class="display rv" style="--d:.08s">Everything you'd expect.<br>Nothing you'd notice.</h2>
+        <p class="lede rv" style="--d:.16s">Quietly thorough, beautifully simple. Clarune does the work and stays out of the way.</p>
+      </div>
+      <div class="bento">
+        <article class="tile t-4 rv">
+          <span class="ico peri"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+          <h3>YouTube, minus the ads.</h3>
+          <p>Video ads skipped, sponsored cards hidden, Shorts and end-screens your call — right in Safari.</p>
+          <div class="shot"><img src="assets/3-youtube.jpg" alt="Clarune's YouTube settings" loading="lazy"></div>
+        </article>
+        <article class="tile t-2 peri rv" style="--d:.08s">
+          <span class="ico" style="background:rgba(255,255,255,.2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v9"/><path d="M6.3 7.3a8 8 0 1011.4 0"/></svg></span>
+          <h3>Pause in one tap.</h3>
+          <p>From Control Center, the Lock Screen or the Action button. Instantly.</p>
+          <div class="toggle on" id="demoToggle" role="switch" aria-checked="true" tabindex="0"></div>
+        </article>
+        <article class="tile t-3 rv">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="7" height="7" rx="2"/><rect x="14" y="4" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>
+          <h3>Six platforms, decluttered.</h3>
+          <p>Promoted posts, trends and suggestions — cleaned up, site by site.</p>
+          <div class="plats"><span>YouTube</span><span>X</span><span>Instagram</span><span>Facebook</span><span>Reddit</span><span>Twitch</span></div>
+        </article>
+        <article class="tile t-3 rv" style="--d:.08s">
+          <span class="ico pos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.4-3 8.2-7 9.5-4-1.3-7-5.1-7-9.5V6z"/><path d="M8.8 12l2.3 2.3 4.2-4.6"/></svg></span>
+          <h3>Site Check. Proof included.</h3>
+          <p>Load any site twice — once untouched, once with Clarune — and see exactly what was removed.</p>
+          <div style="margin-top:28px"><div class="big-num"><span data-count="21">0</span></div><p style="margin-top:6px">requests blocked on a single news page</p></div>
+        </article>
+        <article class="tile t-2 dark rv">
+          <span class="ico" style="background:rgba(255,255,255,.12)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg></span>
+          <h3>Light and dark.</h3>
+          <p>Designed for both, down to the glass icons.</p>
+          <div class="shot" style="width:150px;right:-30px;top:190px;transform:rotate(-8deg)"><img src="assets/5-dark.jpg" alt="Clarune in dark mode" loading="lazy"></div>
+        </article>
+        <article class="tile t-4 rv" style="--d:.08s">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h6"/></svg></span>
+          <h3>Built on the best filter lists.</h3>
+          <p>EasyList, privacy lists, regional lists for 20+ languages, cookie notices, annoyances and more — updated daily in the background.</p>
+          <div style="display:flex;gap:40px;margin-top:30px;flex-wrap:wrap">
+            <div><div class="big-num"><span data-count="146000" data-plus>0</span></div><p>rules active</p></div>
+            <div><div class="big-num">3</div><p>Safari blockers</p></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mac -->
+  <section class="sec" id="mac" style="padding-top:40px">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow rv">Also on Mac</p>
+        <h2 class="display rv" style="--d:.08s">One Clarune.<br>Every Safari.</h2>
+        <p class="lede rv" style="--d:.16s">The same calm protection on your Mac, with a sidebar built for bigger screens.</p>
+      </div>
+      <img class="mac" id="macShot" src="assets/mac.png" alt="Clarune for Mac" loading="lazy">
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="sec" style="padding-top:60px;padding-bottom:80px">
+    <div class="wrap"><div class="sec-head" style="margin-bottom:30px"><p class="eyebrow rv">A closer look</p><h2 class="display rv" style="--d:.08s">Made with care.</h2></div></div>
+    <div class="rail" id="rail">
+      <figure class="rv"><div class="phone" data-img="assets/1-protect.jpg"></div><figcaption>Protection at a glance</figcaption></figure>
+      <figure class="rv" style="--d:.06s"><div class="phone" data-img="assets/2-websites.jpg"></div><figcaption>Six platforms, your rules</figcaption></figure>
+      <figure class="rv" style="--d:.12s"><div class="phone" data-img="assets/3-youtube.jpg"></div><figcaption>YouTube, cleaned up</figcaption></figure>
+      <figure class="rv" style="--d:.18s"><div class="phone" data-img="assets/4-sitecheck.jpg"></div><figcaption>Site Check with proof</figcaption></figure>
+      <figure class="rv" style="--d:.24s"><div class="phone dark" data-img="assets/5-dark.jpg"></div><figcaption>Beautiful in dark</figcaption></figure>
+      <figure class="rv" style="--d:.30s"><div class="phone" data-img="assets/6-paywall.jpg"></div><figcaption>Clarune Premium</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- Premium -->
+  <section class="sec" id="premium" style="padding-top:80px">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow rv">Clarune Premium</p>
+        <h2 class="display rv" style="--d:.08s">Free to block ads.<br><span class="accent">Premium</span> for the rest.</h2>
+        <p class="lede rv" style="--d:.16s">Ads, trackers and pop-ups are blocked for free. Premium adds YouTube video ads, platform clean-ups and unlimited Site Check.</p>
+      </div>
+      <div class="plans">
+        <div class="plan rv"><h3>Weekly</h3><div class="price">$1.99</div><div class="per">per week</div><div class="sub"></div></div>
+        <div class="plan rv" style="--d:.06s"><h3>Monthly</h3><div class="price">$4.99</div><div class="per">per month</div><div class="sub"></div></div>
+        <div class="plan hot rv" style="--d:.12s"><span class="tag">Popular</span><h3>Yearly</h3><div class="price">$29.99</div><div class="per">per year</div><div class="sub">7 days free · just $2.50 a month</div></div>
+        <div class="plan rv" style="--d:.18s"><span class="tag ink">Best value</span><h3>Lifetime</h3><div class="price">$59.99</div><div class="per">one time</div><div class="sub">No subscription, ever</div></div>
+      </div>
+      <p class="fine">Prices in USD; your local App Store price may differ. Subscriptions renew automatically unless cancelled at least 24 hours before the period ends.</p>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section class="privacy-band" id="privacy">
+    <p class="eyebrow rv" style="color:#8c98ff">Private by design</p>
+    <h2 class="display rv" style="--d:.08s">Your browsing stays<br>on your device.</h2>
+    <p class="lede rv" style="--d:.16s">Blocking happens inside Safari. Clarune never sees the sites you visit — there's no account, no analytics and nothing to collect.</p>
+    <div class="promises rv" style="--d:.24s"><span>No account</span><span>No analytics</span><span>No tracking</span><span>Data Not Collected</span></div>
+    <p class="rv" style="--d:.3s;margin-top:34px"><a class="btn btn-ghost" style="color:#b9c1ff" href="privacy.html">Read the Privacy Policy <span class="arr">→</span></a></p>
+  </section>
+
+  <!-- Support / FAQ -->
+  <section class="sec" id="support">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:40px">
+        <p class="eyebrow rv">Support</p>
+        <h2 class="display rv" style="--d:.08s">Questions, answered.</h2>
+      </div>
+      <div class="faq rv" style="--d:.12s">
+        <details><summary>How do I turn Clarune on?</summary><div class="ans"><p>Open Clarune and tap <strong>Turn on in Safari</strong> — it opens the right page in Settings. Or go to <strong>Settings ▸ Apps ▸ Safari ▸ Extensions</strong> and switch on Clarune Ads, Cosmetic and Privacy. For YouTube video ads, also turn on Clarune Video and allow it on youtube.com.</p></div></details>
+        <details><summary>A website looks broken.</summary><div class="ans"><p>Open Clarune ▸ Websites ▸ +, add the site and choose <strong>Paused</strong>, then reload it in Safari. If that fixes it, please report the site so it can be fixed for everyone.</p></div></details>
+        <details><summary>I still see ads on a site.</summary><div class="ans"><p>Make sure all Clarune extensions are on in Safari, then pull down on the Protection tab to update filters. Some sites build ads into their own content — report those so they can be added.</p></div></details>
+        <details><summary>Why do ads still play on Twitch?</summary><div class="ans"><p>Twitch inserts its ads into the live video stream itself, so no Safari content blocker can remove them. Clarune tidies the page around the stream.</p></div></details>
+        <details><summary>How do I restore Premium on a new device?</summary><div class="ans"><p>Open Clarune ▸ Settings ▸ Clarune Premium and tap <strong>Restore</strong>, using the same Apple Account you bought it with.</p></div></details>
+        <details><summary>How do I cancel a subscription?</summary><div class="ans"><p>Open <strong>Settings ▸ your name ▸ Subscriptions</strong> on iPhone, choose Clarune Premium and tap Cancel. Premium stays active until the end of the period you paid for.</p></div></details>
+        <details><summary>Does Clarune see my browsing?</summary><div class="ans"><p>No. Blocking runs inside Safari, and Clarune never learns which sites you visit. Read the <a href="privacy.html" style="color:var(--peri)">Privacy Policy</a>.</p></div></details>
+      </div>
+      <div style="text-align:center;margin-top:60px" class="rv">
+        <p class="lede" style="margin-bottom:22px">Found a broken site or have an idea?</p>
+        <a class="btn btn-ink" href="https://github.com/haafisw/clarune/issues/new">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final -->
+  <section class="final">
+    <div class="wrap">
+      <span class="mark" id="finalMark"><i class="a"></i><i class="b"></i></span>
+      <h2 class="display words" data-words>Browse without the <span class="accent">noise.</span></h2>
+      <div class="cta rv" style="--d:.3s;margin-top:40px"><a class="btn btn-ink" href="#premium">Coming soon to the App Store</a></div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Clarune · Ad blocking for Safari, without the noise.</p>
+    <nav><a href="#support">Support</a><a href="privacy.html">Privacy</a><a href="https://github.com/haafisw/clarune/issues/new">Contact</a></nav>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="site.js"></script>
 </body>
 </html>
