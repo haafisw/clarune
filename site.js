@@ -45,11 +45,20 @@
   // Count-ups. The HTML holds the final value; only numbers that start below the
   // fold count up from zero, and never with reduced motion.
   const fmt = (n) => n.toLocaleString('en-US');
+  // Animated numbers: screen readers and crawlers keep the final value in a
+  // visually hidden copy, and only the visible copy (aria-hidden) moves.
+  const liveNum = (el) => {
+    const final = el.textContent;
+    const sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = final;
+    const vis = document.createElement('span'); vis.setAttribute('aria-hidden', 'true'); vis.textContent = final;
+    el.replaceChildren(sr, vis);
+    return vis;
+  };
   const countIO = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
       countIO.unobserve(e.target);
-      const el = e.target, to = +el.dataset.count, plus = el.hasAttribute('data-plus');
+      const el = e.target.lastChild, to = +e.target.dataset.count, plus = e.target.hasAttribute('data-plus');
       const t0 = performance.now(), dur = reduce ? 1 : 1600;
       const tick = (t) => {
         const k = ease(clamp((t - t0) / dur));
@@ -61,7 +70,7 @@
   }, { threshold: .5 });
   if (!reduce) $$('[data-count]').forEach((el) => {
     if (el.getBoundingClientRect().top < innerHeight) return;
-    el.textContent = '0';
+    liveNum(el).textContent = '0';
     countIO.observe(el);
   });
 
@@ -138,7 +147,7 @@
   // counts). On wide screens the scroll position drives it; on narrow screens it
   // plays once when it comes into view; with reduced motion it stays at the end.
   const story = $('#how'), ads = $$('#page .ad'), shield = $('#shield');
-  const cAds = $('#cAds'), cTrk = $('#cTrk'), cKb = $('#cKb');
+  let cAds = $('#cAds'), cTrk = $('#cTrk'), cKb = $('#cKb');
   const wide = () => innerWidth > 900;
   const setCounts = (removed, k) => {
     cAds.textContent = removed;
@@ -146,6 +155,7 @@
     cKb.textContent = fmt(Math.round(ease(clamp(k)) * 1840)) + ' KB';
   };
   if (story && !reduce) {
+    [cAds, cTrk, cKb] = [cAds, cTrk, cKb].map(liveNum);
     ads.forEach((ad) => ad.classList.remove('gone'));
     setCounts(0, 0);
     if (!wide()) {
