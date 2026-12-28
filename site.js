@@ -69,6 +69,20 @@
   const tg = $('#demoToggle');
   tg?.addEventListener('click', () => tg.classList.toggle('on'));
 
+  // Gallery: previous/next buttons for the sideways screenshot row.
+  const rail = $('#rail'), railBtns = $$('.rail-btn');
+  if (rail) {
+    const step = () => { const f = $('figure', rail); return f ? f.getBoundingClientRect().width + 26 : 300; };
+    const sync = () => {
+      const max = rail.scrollWidth - rail.clientWidth - 2;
+      railBtns.forEach((b) => { b.disabled = +b.dataset.dir < 0 ? rail.scrollLeft <= 2 : rail.scrollLeft >= max; });
+    };
+    railBtns.forEach((b) => b.addEventListener('click', () => rail.scrollBy({ left: step() * +b.dataset.dir, behavior: reduce ? 'auto' : 'smooth' })));
+    rail.addEventListener('scroll', sync, { passive: true });
+    addEventListener('resize', sync);
+    sync();
+  }
+
   // Smooth FAQ open/close.
   $$('.faq details').forEach((d) => {
     const s = $('summary', d), a = $('.ans', d);

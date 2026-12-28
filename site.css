@@ -180,6 +180,14 @@ picture { display: contents; }
 /* Gallery */
 .rail { display: flex; gap: 26px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 20px max(24px, calc((100vw - var(--max)) / 2 + 24px)) 60px; scrollbar-width: none; }
 .rail::-webkit-scrollbar { display: none; }
+/* Fade the edges so it is clear the row scrolls sideways. */
+.rail { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
+.rail:focus-visible { outline-offset: -4px; border-radius: 24px; }
+.rail-nav { display: flex; justify-content: flex-end; gap: 10px; margin-top: -30px; }
+.rail-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: opacity .3s, transform .4s var(--ease); }
+.rail-btn:hover { transform: translateY(-2px); }
+.rail-btn:disabled { opacity: .35; cursor: default; transform: none; }
+.rail-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .rail .phone { --pw: 290px; position: relative; flex: none; scroll-snap-align: center; box-shadow: 0 40px 80px -30px rgba(40,48,140,.35); transition: transform .8s var(--ease); }
 .rail .phone:hover { transform: translateY(-10px); }
 .rail figcaption { margin-top: 18px; text-align: center; font-size: 15px; color: var(--muted); }
