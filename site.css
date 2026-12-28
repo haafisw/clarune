@@ -6,7 +6,8 @@
   --glow: rgba(91,108,255,.16);
   --accent-strong: #4f5ff5;
   --accent-text: #4352f0; /* accent for small text on light backgrounds (5.7:1 on white) */
-  --accent-gradient: linear-gradient(110deg, var(--accent-2), var(--accent) 55%, var(--accent-3));
+  --accent-gradient-start: #7a88ff; /* lightest stop of headline gradients, 3:1 on white */
+  --accent-gradient: linear-gradient(110deg, var(--accent-gradient-start), var(--accent) 55%, var(--accent-3));
   --tile-accent-gradient: linear-gradient(150deg, #5163ff, #3d4cea); /* white text stays above 4.5:1 */
   --mark-dark: linear-gradient(135deg, #2a2d34, #0e0f12);
   --mark-accent: linear-gradient(135deg, #8c98ff, #4f5ff5);
@@ -20,7 +21,7 @@
   --radius: 28px; --max: 1120px;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --ink:#f2f2f4; --ink2:#c9cad0; --muted:#9c9ea6; --faint:#66686f; --bg:#060608; --soft:#0f0f13; --surface:#141418; --line:rgba(255,255,255,.09); --glow: rgba(107,123,255,.30); --accent-text: #5b6cff; --mark-dark: linear-gradient(135deg, #f4f4f6, #c9cad0); }
+  :root { --ink:#f2f2f4; --ink2:#c9cad0; --muted:#9c9ea6; --faint:#66686f; --bg:#060608; --soft:#0f0f13; --surface:#141418; --line:rgba(255,255,255,.09); --glow: rgba(107,123,255,.30); --accent-text: #6071ff; --accent-gradient-start: #8c98ff; --mark-dark: linear-gradient(135deg, #f4f4f6, #c9cad0); }
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; }
@@ -200,7 +201,7 @@ picture { display: contents; }
 .plan { position: relative; border-radius: 24px; padding: 30px 26px; background: var(--surface); border: 1px solid var(--line); transition: transform .6s var(--ease), box-shadow .6s var(--ease); }
 .plan:hover { transform: translateY(-6px); box-shadow: 0 40px 70px -40px rgba(40,48,140,.4); }
 .plan.hot { border: 1.5px solid var(--accent); box-shadow: 0 30px 70px -35px rgba(91,108,255,.6); }
-.plan .tag { position: absolute; top: -12px; left: 26px; padding: 4px 11px; border-radius: 999px; background: var(--accent-text); color: #fff; font-size: 12px; font-weight: 700; }
+.plan .tag { position: absolute; top: -12px; left: 26px; padding: 4px 11px; border-radius: 999px; background: var(--accent-3); color: #fff; font-size: 12px; font-weight: 700; }
 .plan .tag.ink { background: var(--ink); color: var(--bg); }
 .plan h3 { font-size: 20px; letter-spacing: -.02em; }
 .plan .price { font-size: 40px; font-weight: 700; letter-spacing: -.04em; margin: 16px 0 2px; }
