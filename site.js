@@ -6,13 +6,6 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = (t) => 1 - Math.pow(1 - t, 3);
 
-  // Phones: real app captures with a clean 9:41 status bar.
-  const icons = (c) => `<span class="sb-ic"><svg viewBox="0 0 190 40" fill="${c}" aria-hidden="true"><rect x="0" y="24" width="9" height="13" rx="2.5"/><rect x="14" y="17" width="9" height="20" rx="2.5"/><rect x="28" y="10" width="9" height="27" rx="2.5"/><rect x="42" y="3" width="9" height="34" rx="2.5"/><path d="M86 13.5a21 21 0 0 1 28 0l-3.4 3.6a16 16 0 0 0-21.2 0z M91.2 19a13.5 13.5 0 0 1 17.6 0l-3.4 3.6a8.5 8.5 0 0 0-10.8 0z M96.6 24.6a6 6 0 0 1 6.8 0L100 28.3z"/><rect x="128" y="7" width="52" height="27" rx="8" fill="none" stroke="${c}" stroke-width="2.6" opacity=".45"/><rect x="132" y="11" width="44" height="19" rx="5"/><path d="M183.5 15.5v10a4 4 0 0 0 0-10z" opacity=".45"/></svg></span>`;
-  $$('.phone[data-img]').forEach((p) => {
-    const dark = p.classList.contains('dark');
-    p.innerHTML = `<div class="scr"><img src="${p.dataset.img}" alt="" loading="lazy" decoding="async"><div class="sb"><span>9:41</span>${icons(dark ? '#fff' : '#15161a')}</div><div class="di"></div></div>`;
-  });
-
   // Headline words rise one by one.
   $$('[data-words]').forEach((h) => {
     const walk = (node) => {
@@ -49,7 +42,8 @@
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { e.target.classList.add('split'); o.disconnect(); } }, { threshold: .6 })
     .observe($('#finalMark'));
 
-  // Count-ups.
+  // Count-ups. The HTML holds the final value; only numbers that start below the
+  // fold count up from zero, and never with reduced motion.
   const fmt = (n) => n.toLocaleString('en-US');
   const countIO = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
@@ -65,13 +59,29 @@
       requestAnimationFrame(tick);
     });
   }, { threshold: .5 });
-  $$('[data-count]').forEach((el) => countIO.observe(el));
+  if (!reduce) $$('[data-count]').forEach((el) => {
+    if (el.getBoundingClientRect().top < innerHeight) return;
+    el.textContent = '0';
+    countIO.observe(el);
+  });
 
-  // Demo toggle.
+  // Demo toggle: decorative (hidden from assistive tech), flips on click for fun.
   const tg = $('#demoToggle');
-  const flip = () => { tg.classList.toggle('on'); tg.setAttribute('aria-checked', tg.classList.contains('on')); };
-  tg?.addEventListener('click', flip);
-  tg?.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); } });
+  tg?.addEventListener('click', () => tg.classList.toggle('on'));
+
+  // Gallery: previous/next buttons for the sideways screenshot row.
+  const rail = $('#rail'), railBtns = $$('.rail-btn');
+  if (rail) {
+    const step = () => { const f = $('figure', rail); return f ? f.getBoundingClientRect().width + 26 : 300; };
+    const sync = () => {
+      const max = rail.scrollWidth - rail.clientWidth - 2;
+      railBtns.forEach((b) => { b.disabled = +b.dataset.dir < 0 ? rail.scrollLeft <= 2 : rail.scrollLeft >= max; });
+    };
+    railBtns.forEach((b) => b.addEventListener('click', () => rail.scrollBy({ left: step() * +b.dataset.dir, behavior: reduce ? 'auto' : 'smooth' })));
+    rail.addEventListener('scroll', sync, { passive: true });
+    addEventListener('resize', sync);
+    sync();
+  }
 
   // Smooth FAQ open/close.
   $$('.faq details').forEach((d) => {
@@ -102,15 +112,58 @@
       if (!video.muted) { video.currentTime = 0; video.play(); }
       $('#sndOff').hidden = !video.muted; $('#sndOn').hidden = video.muted;
       snd.setAttribute('aria-label', video.muted ? 'Turn sound on' : 'Turn sound off');
+      snd.setAttribute('aria-pressed', !video.muted);
     });
   }
 
   // Nav glass after scrolling.
   const nav = $('#nav');
 
-  // Story: ads leave one by one as you scroll through the pinned section.
+  // Mobile menu: a button that opens the nav links as a panel.
+  const menuBtn = $('#menuBtn'), navLinks = $('#navLinks');
+  const setMenu = (open, focusBack) => {
+    nav.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (open) $('a', navLinks)?.focus();
+    else if (focusBack) menuBtn.focus();
+  };
+  menuBtn?.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  navLinks?.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) setMenu(false, true); });
+  document.addEventListener('click', (e) => { if (nav.classList.contains('open') && !nav.contains(e.target)) setMenu(false); });
+  addEventListener('resize', () => { if (innerWidth > 900 && nav.classList.contains('open')) setMenu(false); });
+
+  // Story: ads leave one by one. The HTML ships the end state (ads gone, final
+  // counts). On wide screens the scroll position drives it; on narrow screens it
+  // plays once when it comes into view; with reduced motion it stays at the end.
   const story = $('#how'), ads = $$('#page .ad'), shield = $('#shield');
   const cAds = $('#cAds'), cTrk = $('#cTrk'), cKb = $('#cKb');
+  const wide = () => innerWidth > 900;
+  const setCounts = (removed, k) => {
+    cAds.textContent = removed;
+    cTrk.textContent = Math.round(ease(clamp(k)) * 17);
+    cKb.textContent = fmt(Math.round(ease(clamp(k)) * 1840)) + ' KB';
+  };
+  if (story && !reduce) {
+    ads.forEach((ad) => ad.classList.remove('gone'));
+    setCounts(0, 0);
+    if (!wide()) {
+      new IntersectionObserver(([e], o) => {
+        if (!e.isIntersecting) return;
+        o.disconnect();
+        const t0 = performance.now(), dur = 2600;
+        const play = (t) => {
+          const k = clamp((t - t0) / dur);
+          let removed = 0;
+          ads.forEach((ad) => { const gone = k >= +ad.dataset.at; ad.classList.toggle('gone', gone); if (gone) removed++; });
+          setCounts(removed, k / .85);
+          if (k < 1) requestAnimationFrame(play);
+        };
+        requestAnimationFrame(play);
+      }, { threshold: .4 }).observe($('#page'));
+    }
+  }
 
   // Scroll-linked frame.
   const stage = $('#stage'), par = $$('[data-par]'), mac = $('#macShot');
@@ -131,16 +184,14 @@
         });
       }
 
-      if (story && innerWidth > 900) {
+      if (story && !reduce && wide()) {
         const r = story.getBoundingClientRect();
         const p = clamp(-r.top / (r.height - vh));
         let removed = 0;
         ads.forEach((ad) => { const gone = p >= +ad.dataset.at; ad.classList.toggle('gone', gone); if (gone) removed++; });
         shield.style.opacity = p > .08 && p < .9 ? 1 : 0;
         shield.style.setProperty('--sy', `${20 + p * 70}%`);
-        cAds.textContent = removed;
-        cTrk.textContent = Math.round(ease(clamp(p / .85)) * 17);
-        cKb.textContent = fmt(Math.round(ease(clamp(p / .85)) * 1840)) + ' KB';
+        setCounts(removed, p / .85);
       }
 
       if (!reduce && film) {
@@ -165,7 +216,7 @@
     $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
       const id = a.getAttribute('href'); if (id.length < 2) return;
       const t = $(id); if (!t) return;
-      e.preventDefault(); lenis.scrollTo(t, { offset: -40 });
+      e.preventDefault(); lenis.scrollTo(t, { offset: -72 });
     }));
   }
   const loop = (t) => { lenis?.raf(t); frame(); requestAnimationFrame(loop); };
