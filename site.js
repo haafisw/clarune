@@ -49,7 +49,8 @@
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { e.target.classList.add('split'); o.disconnect(); } }, { threshold: .6 })
     .observe($('#finalMark'));
 
-  // Count-ups.
+  // Count-ups. The HTML holds the final value; only numbers that start below the
+  // fold count up from zero, and never with reduced motion.
   const fmt = (n) => n.toLocaleString('en-US');
   const countIO = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
@@ -65,7 +66,11 @@
       requestAnimationFrame(tick);
     });
   }, { threshold: .5 });
-  $$('[data-count]').forEach((el) => countIO.observe(el));
+  if (!reduce) $$('[data-count]').forEach((el) => {
+    if (el.getBoundingClientRect().top < innerHeight) return;
+    el.textContent = '0';
+    countIO.observe(el);
+  });
 
   // Demo toggle.
   const tg = $('#demoToggle');
@@ -108,9 +113,36 @@
   // Nav glass after scrolling.
   const nav = $('#nav');
 
-  // Story: ads leave one by one as you scroll through the pinned section.
+  // Story: ads leave one by one. The HTML ships the end state (ads gone, final
+  // counts). On wide screens the scroll position drives it; on narrow screens it
+  // plays once when it comes into view; with reduced motion it stays at the end.
   const story = $('#how'), ads = $$('#page .ad'), shield = $('#shield');
   const cAds = $('#cAds'), cTrk = $('#cTrk'), cKb = $('#cKb');
+  const wide = () => innerWidth > 900;
+  const setCounts = (removed, k) => {
+    cAds.textContent = removed;
+    cTrk.textContent = Math.round(ease(clamp(k)) * 17);
+    cKb.textContent = fmt(Math.round(ease(clamp(k)) * 1840)) + ' KB';
+  };
+  if (story && !reduce) {
+    ads.forEach((ad) => ad.classList.remove('gone'));
+    setCounts(0, 0);
+    if (!wide()) {
+      new IntersectionObserver(([e], o) => {
+        if (!e.isIntersecting) return;
+        o.disconnect();
+        const t0 = performance.now(), dur = 2600;
+        const play = (t) => {
+          const k = clamp((t - t0) / dur);
+          let removed = 0;
+          ads.forEach((ad) => { const gone = k >= +ad.dataset.at; ad.classList.toggle('gone', gone); if (gone) removed++; });
+          setCounts(removed, k / .85);
+          if (k < 1) requestAnimationFrame(play);
+        };
+        requestAnimationFrame(play);
+      }, { threshold: .4 }).observe($('#page'));
+    }
+  }
 
   // Scroll-linked frame.
   const stage = $('#stage'), par = $$('[data-par]'), mac = $('#macShot');
@@ -131,16 +163,14 @@
         });
       }
 
-      if (story && innerWidth > 900) {
+      if (story && !reduce && wide()) {
         const r = story.getBoundingClientRect();
         const p = clamp(-r.top / (r.height - vh));
         let removed = 0;
         ads.forEach((ad) => { const gone = p >= +ad.dataset.at; ad.classList.toggle('gone', gone); if (gone) removed++; });
         shield.style.opacity = p > .08 && p < .9 ? 1 : 0;
         shield.style.setProperty('--sy', `${20 + p * 70}%`);
-        cAds.textContent = removed;
-        cTrk.textContent = Math.round(ease(clamp(p / .85)) * 17);
-        cKb.textContent = fmt(Math.round(ease(clamp(p / .85)) * 1840)) + ' KB';
+        setCounts(removed, p / .85);
       }
 
       if (!reduce && film) {
