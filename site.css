@@ -48,7 +48,16 @@ img { display: block; max-width: 100%; }
 .btn-ghost { color: var(--accent); padding: 0 6px; }
 .btn-ghost:hover .arr { transform: translateX(4px); }
 .arr { transition: transform .4s var(--ease); display: inline-block; }
-.btn-sm { height: 34px; padding: 0 16px; font-size: 13px; }
+.btn-sm { height: 34px; padding: 0 16px; font-size: 13px; position: relative; }
+.btn-sm::after { content: ""; position: absolute; inset: -5px 0; } /* 44px touch target, same look */
+.nav-actions { display: flex; align-items: center; gap: 8px; }
+.menu-btn { display: none; position: relative; width: 44px; height: 44px; margin-right: -10px; border: 0; background: none; color: var(--ink); cursor: pointer; border-radius: 12px; }
+.menu-btn span { position: absolute; left: 13px; right: 13px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .4s var(--ease); }
+.menu-btn span:first-child { top: 18px; } .menu-btn span:last-child { top: 25px; }
+.menu-btn[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+/* Nav targets land below the fixed header. */
+section[id], main[id] { scroll-margin-top: 72px; }
 
 /* Mark */
 .mark { position: relative; display: inline-block; }
@@ -212,6 +221,8 @@ picture { display: contents; }
 footer { border-top: 1px solid var(--line); padding: 34px 0 50px; font-size: 13px; color: var(--muted); }
 footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
 footer nav { display: flex; gap: 22px; } footer a:hover { color: var(--ink); }
+footer nav a { display: inline-block; padding: 14px 0; margin: -14px 0; } /* 44px touch targets */
+.brand { padding: 9px 0; margin: -9px 0; }
 
 /* Reveal */
 /* Content is visible by default. Elements only start hidden once JS has run (html.js). */
@@ -225,7 +236,12 @@ footer nav { display: flex; gap: 22px; } footer a:hover { color: var(--ink); }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
 
 @media (max-width: 900px) {
-  .nav-links { display: none; }
+  .menu-btn { display: block; }
+  .nav-links { position: fixed; top: 60px; left: 12px; right: 12px; flex-direction: column; gap: 0; padding: 8px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 30px 60px -20px rgba(20,22,40,.35); font-size: 17px; color: var(--ink); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .25s var(--ease), transform .35s var(--ease), visibility 0s .35s; }
+  .nav-links a { display: flex; align-items: center; min-height: 48px; padding: 0 14px; border-radius: 12px; }
+  .nav-links a:hover { background: var(--soft); }
+  .nav.open .nav-links { opacity: 1; visibility: visible; transform: none; transition: opacity .25s var(--ease), transform .35s var(--ease); }
+  .nav.open { background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: saturate(1.8) blur(20px); -webkit-backdrop-filter: saturate(1.8) blur(20px); border-color: var(--line); }
   .stage { height: 640px; } .stage .p-left, .stage .p-right { display: none; }
   .story { height: auto; } .story .pin { position: relative; height: auto; grid-template-columns: 1fr; padding: 100px 24px; }
   .bento { grid-template-columns: 1fr; } .t-6, .t-4, .t-3, .t-2 { grid-column: auto; }

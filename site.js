@@ -106,6 +106,21 @@
   // Nav glass after scrolling.
   const nav = $('#nav');
 
+  // Mobile menu: a button that opens the nav links as a panel.
+  const menuBtn = $('#menuBtn'), navLinks = $('#navLinks');
+  const setMenu = (open, focusBack) => {
+    nav.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (open) $('a', navLinks)?.focus();
+    else if (focusBack) menuBtn.focus();
+  };
+  menuBtn?.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  navLinks?.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) setMenu(false, true); });
+  document.addEventListener('click', (e) => { if (nav.classList.contains('open') && !nav.contains(e.target)) setMenu(false); });
+  addEventListener('resize', () => { if (innerWidth > 900 && nav.classList.contains('open')) setMenu(false); });
+
   // Story: ads leave one by one. The HTML ships the end state (ads gone, final
   // counts). On wide screens the scroll position drives it; on narrow screens it
   // plays once when it comes into view; with reduced motion it stays at the end.
@@ -188,7 +203,7 @@
     $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
       const id = a.getAttribute('href'); if (id.length < 2) return;
       const t = $(id); if (!t) return;
-      e.preventDefault(); lenis.scrollTo(t, { offset: -40 });
+      e.preventDefault(); lenis.scrollTo(t, { offset: -72 });
     }));
   }
   const loop = (t) => { lenis?.raf(t); frame(); requestAnimationFrame(loop); };
