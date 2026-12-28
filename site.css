@@ -7,7 +7,7 @@
   --accent-strong: #4f5ff5;
   --accent-text: #4352f0; /* accent for small text on light backgrounds (5.7:1 on white) */
   --accent-gradient: linear-gradient(110deg, var(--accent-2), var(--accent) 55%, var(--accent-3));
-  --tile-accent-gradient: linear-gradient(150deg, #7c8aff, #4f5ff5);
+  --tile-accent-gradient: linear-gradient(150deg, #5163ff, #3d4cea); /* white text stays above 4.5:1 */
   --mark-dark: linear-gradient(135deg, #2a2d34, #0e0f12);
   --mark-accent: linear-gradient(135deg, #8c98ff, #4f5ff5);
   --icon-ink: linear-gradient(160deg, #2c2f38, #121318);
@@ -167,7 +167,7 @@ picture { display: contents; }
 .tile.dark { background: var(--surface-dark); color: #fff; }
 .tile.dark p { color: rgba(255,255,255,.62); }
 .tile.peri { background: var(--tile-accent-gradient); color: #fff; }
-.tile.peri p { color: rgba(255,255,255,.82); }
+.tile.peri p { color: #fff; }
 .toggle { width: 64px; height: 38px; border-radius: 999px; background: rgba(255,255,255,.28); position: relative; margin-top: 26px; cursor: pointer; transition: background .4s; }
 .toggle::after { content: ""; position: absolute; top: 4px; left: 4px; width: 30px; height: 30px; border-radius: 50%; background: #fff; box-shadow: 0 4px 10px rgba(0,0,0,.2); transition: transform .55s var(--ease); }
 .toggle.on { background: #fff; } .toggle.on::after { transform: translateX(26px); background: var(--accent-strong); }
