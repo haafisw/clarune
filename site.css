@@ -147,7 +147,8 @@ section { position: relative; }
 .tile p { color: var(--muted); font-size: 16px; max-width: 34ch; }
 .t-6 { grid-column: span 6; } .t-4 { grid-column: span 4; } .t-3 { grid-column: span 3; } .t-2 { grid-column: span 2; }
 .tile .shot { position: absolute; right: 36px; top: 40px; width: 230px; border-radius: 30px; padding: 7px; background: #111; box-shadow: 0 30px 60px -20px rgba(0,0,0,.4); transition: transform .9s var(--ease); }
-.tile .shot img { border-radius: 24px; }
+.tile .shot img { border-radius: 24px; width: 100%; height: auto; }
+picture { display: contents; }
 .tile:hover .shot { transform: translateY(-14px) rotate(-1deg); }
 .tile.dark { background: var(--surface-dark); color: #fff; }
 .tile.dark p { color: rgba(255,255,255,.62); }

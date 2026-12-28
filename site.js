@@ -6,13 +6,6 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = (t) => 1 - Math.pow(1 - t, 3);
 
-  // Phones: real app captures with a clean 9:41 status bar.
-  const icons = (c) => `<span class="sb-ic"><svg viewBox="0 0 190 40" fill="${c}" aria-hidden="true"><rect x="0" y="24" width="9" height="13" rx="2.5"/><rect x="14" y="17" width="9" height="20" rx="2.5"/><rect x="28" y="10" width="9" height="27" rx="2.5"/><rect x="42" y="3" width="9" height="34" rx="2.5"/><path d="M86 13.5a21 21 0 0 1 28 0l-3.4 3.6a16 16 0 0 0-21.2 0z M91.2 19a13.5 13.5 0 0 1 17.6 0l-3.4 3.6a8.5 8.5 0 0 0-10.8 0z M96.6 24.6a6 6 0 0 1 6.8 0L100 28.3z"/><rect x="128" y="7" width="52" height="27" rx="8" fill="none" stroke="${c}" stroke-width="2.6" opacity=".45"/><rect x="132" y="11" width="44" height="19" rx="5"/><path d="M183.5 15.5v10a4 4 0 0 0 0-10z" opacity=".45"/></svg></span>`;
-  $$('.phone[data-img]').forEach((p) => {
-    const dark = p.classList.contains('dark');
-    p.innerHTML = `<div class="scr"><img src="${p.dataset.img}" alt="" loading="lazy" decoding="async"><div class="sb"><span>9:41</span>${icons(dark ? '#fff' : '#15161a')}</div><div class="di"></div></div>`;
-  });
-
   // Headline words rise one by one.
   $$('[data-words]').forEach((h) => {
     const walk = (node) => {
