@@ -33,6 +33,7 @@
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sb-icons" viewBox="0 0 190 40" fill="currentColor"><rect x="0" y="24" width="9" height="13" rx="2.5"/><rect x="14" y="17" width="9" height="20" rx="2.5"/><rect x="28" y="10" width="9" height="27" rx="2.5"/><rect x="42" y="3" width="9" height="34" rx="2.5"/><path d="M86 13.5a21 21 0 0 1 28 0l-3.4 3.6a16 16 0 0 0-21.2 0z M91.2 19a13.5 13.5 0 0 1 17.6 0l-3.4 3.6a8.5 8.5 0 0 0-10.8 0z M96.6 24.6a6 6 0 0 1 6.8 0L100 28.3z"/><rect x="128" y="7" width="52" height="27" rx="8" fill="none" stroke="currentColor" stroke-width="2.6" opacity=".45"/><rect x="132" y="11" width="44" height="19" rx="5"/><path d="M183.5 15.5v10a4 4 0 0 0 0-10z" opacity=".45"/></symbol></svg>
 
+<a class="skip" href="#top">Skip to content</a>
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="brand" href="#top"><span class="mark split" style="width:26px;height:26px"><i class="a"></i><i class="b"></i></span>Clarune</a>
@@ -68,11 +69,11 @@
       <div class="phone p-center" data-par="0"><div class="scr"><picture><source type="image/avif" srcset="assets/1-protect-330.avif 330w, assets/1-protect-660.avif 660w" sizes="330px"><source type="image/webp" srcset="assets/1-protect-330.webp 330w, assets/1-protect-660.webp 660w" sizes="330px"><img src="assets/1-protect.jpg" width="660" height="1434" alt="Clarune's Protection screen: Safari is protected, with the rule count, blockers and Essentials switches" fetchpriority="high"></picture><div class="sb"><span>9:41</span><span class="sb-ic"><svg viewBox="0 0 190 40" aria-hidden="true"><use href="#sb-icons"/></svg></span></div><div class="di"></div></div></div>
       <div class="phone p-right dark" data-par="-0.10"><div class="scr"><picture><source type="image/avif" srcset="assets/5-dark-330.avif 330w, assets/5-dark-660.avif 660w" sizes="330px"><source type="image/webp" srcset="assets/5-dark-330.webp 330w, assets/5-dark-660.webp 660w" sizes="330px"><img src="assets/5-dark.jpg" width="660" height="1434" alt="Clarune's Protection screen in dark mode" loading="lazy" decoding="async"></picture><div class="sb"><span>9:41</span><span class="sb-ic"><svg viewBox="0 0 190 40" aria-hidden="true"><use href="#sb-icons"/></svg></span></div><div class="di"></div></div></div>
       <div class="chip" data-par="-0.22" style="left:calc(50% - 470px);top:470px">
-        <span class="ico pos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+        <span class="ico pos" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
         <span><b>146,000+ rules</b><small>Active in Safari</small></span>
       </div>
       <div class="chip" data-par="-0.30" style="left:calc(50% + 230px);top:300px">
-        <span class="ico peri"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+        <span class="ico peri" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
         <span><b>YouTube ads skipped</b><small>Pre-rolls and mid-rolls</small></span>
       </div>
     </div>
@@ -81,10 +82,10 @@
   <!-- Film -->
   <section class="film-sec" id="film">
     <div class="film" id="film-frame">
-      <video id="filmVideo" src="assets/clarune-film.mp4" poster="assets/clarune-film.jpg" muted loop playsinline preload="metadata"></video>
-      <button class="sound" id="soundBtn" aria-label="Turn sound on">
-        <svg id="sndOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
-        <svg id="sndOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg>
+      <video id="filmVideo" aria-label="The Clarune film, 15 seconds" src="assets/clarune-film.mp4" poster="assets/clarune-film.jpg" muted loop playsinline preload="metadata"></video>
+      <button class="sound" id="soundBtn" type="button" aria-label="Turn sound on" aria-pressed="false">
+        <svg id="sndOff" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
+        <svg id="sndOn" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg>
       </button>
     </div>
     <p class="film-cap rv">The Clarune film · 15 seconds</p>
@@ -103,7 +104,7 @@
           <div><b id="cKb">1,840 KB</b><span>Data saved</span></div>
         </div>
       </div>
-      <div class="browser rv" style="--d:.15s">
+      <div class="browser rv" style="--d:.15s" role="img" aria-label="Animation: a news page in Safari whose banner ads, sponsored box, pop-up and cookie notice disappear as Clarune blocks them">
         <div class="bar"><i></i><i></i><i></i><div class="url"><svg width="10" height="12" viewBox="0 0 12 15"><rect x="1" y="6.5" width="10" height="8" rx="2.2" fill="currentColor"/><path d="M3.4 6.6V4.5a2.6 2.6 0 015.2 0v2.1" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>northwind.news</div></div>
         <div class="page" id="page">
           <div class="ad banner gone" data-at=".12">ADVERTISEMENT</div>
@@ -132,37 +133,37 @@
       </div>
       <div class="bento">
         <article class="tile t-4 rv">
-          <span class="ico peri"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+          <span class="ico peri" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
           <h3>YouTube, minus the ads.</h3>
           <p>Video ads skipped, sponsored cards hidden, Shorts and end-screens your call — right in Safari.</p>
           <div class="shot"><picture><source type="image/avif" srcset="assets/3-youtube-330.avif 330w, assets/3-youtube-660.avif 660w" sizes="230px"><source type="image/webp" srcset="assets/3-youtube-330.webp 330w, assets/3-youtube-660.webp 660w" sizes="230px"><img src="assets/3-youtube.jpg" width="660" height="1434" alt="Clarune's YouTube settings" loading="lazy" decoding="async"></picture></div>
         </article>
         <article class="tile t-2 peri rv" style="--d:.08s">
-          <span class="ico" style="background:rgba(255,255,255,.2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v9"/><path d="M6.3 7.3a8 8 0 1011.4 0"/></svg></span>
+          <span class="ico" style="background:rgba(255,255,255,.2)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v9"/><path d="M6.3 7.3a8 8 0 1011.4 0"/></svg></span>
           <h3>Pause in one tap.</h3>
           <p>From Control Center, the Lock Screen or the Action button. Instantly.</p>
-          <div class="toggle on" id="demoToggle" role="switch" aria-checked="true" tabindex="0"></div>
+          <div class="toggle on" id="demoToggle" aria-hidden="true"></div>
         </article>
         <article class="tile t-3 rv">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="7" height="7" rx="2"/><rect x="14" y="4" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="7" height="7" rx="2"/><rect x="14" y="4" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>
           <h3>Six platforms, decluttered.</h3>
           <p>Promoted posts, trends and suggestions — cleaned up, site by site.</p>
           <div class="plats"><span>YouTube</span><span>X</span><span>Instagram</span><span>Facebook</span><span>Reddit</span><span>Twitch</span></div>
         </article>
         <article class="tile t-3 rv" style="--d:.08s">
-          <span class="ico pos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.4-3 8.2-7 9.5-4-1.3-7-5.1-7-9.5V6z"/><path d="M8.8 12l2.3 2.3 4.2-4.6"/></svg></span>
+          <span class="ico pos" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.4-3 8.2-7 9.5-4-1.3-7-5.1-7-9.5V6z"/><path d="M8.8 12l2.3 2.3 4.2-4.6"/></svg></span>
           <h3>Site Check. Proof included.</h3>
           <p>Load any site twice — once untouched, once with Clarune — and see exactly what was removed.</p>
           <div style="margin-top:28px"><div class="big-num"><span data-count="21">21</span></div><p style="margin-top:6px">requests blocked on a single news page</p></div>
         </article>
         <article class="tile t-2 dark rv">
-          <span class="ico" style="background:rgba(255,255,255,.12)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg></span>
+          <span class="ico" style="background:rgba(255,255,255,.12)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg></span>
           <h3>Light and dark.</h3>
           <p>Designed for both, down to the glass icons.</p>
           <div class="shot" style="width:150px;right:-30px;top:190px;transform:rotate(-8deg)"><picture><source type="image/avif" srcset="assets/5-dark-330.avif 330w, assets/5-dark-660.avif 660w" sizes="150px"><source type="image/webp" srcset="assets/5-dark-330.webp 330w, assets/5-dark-660.webp 660w" sizes="150px"><img src="assets/5-dark.jpg" width="660" height="1434" alt="Clarune in dark mode" loading="lazy" decoding="async"></picture></div>
         </article>
         <article class="tile t-4 rv" style="--d:.08s">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h6"/></svg></span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h6"/></svg></span>
           <h3>Built on the best filter lists.</h3>
           <p>EasyList, privacy lists, regional lists for 20+ languages, cookie notices, annoyances and more — updated daily in the background.</p>
           <div style="display:flex;gap:40px;margin-top:30px;flex-wrap:wrap">
@@ -262,7 +263,7 @@
 <footer>
   <div class="wrap">
     <p>© 2026 Clarune · Ad blocking for Safari, without the noise.</p>
-    <nav><a href="#support">Support</a><a href="privacy.html">Privacy</a><a href="https://github.com/haafisw/clarune/issues/new">Contact</a></nav>
+    <nav aria-label="Footer"><a href="#support">Support</a><a href="privacy.html">Privacy</a><a href="https://github.com/haafisw/clarune/issues/new">Contact</a></nav>
   </div>
 </footer>
 

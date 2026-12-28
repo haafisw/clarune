@@ -65,11 +65,9 @@
     countIO.observe(el);
   });
 
-  // Demo toggle.
+  // Demo toggle: decorative (hidden from assistive tech), flips on click for fun.
   const tg = $('#demoToggle');
-  const flip = () => { tg.classList.toggle('on'); tg.setAttribute('aria-checked', tg.classList.contains('on')); };
-  tg?.addEventListener('click', flip);
-  tg?.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); } });
+  tg?.addEventListener('click', () => tg.classList.toggle('on'));
 
   // Smooth FAQ open/close.
   $$('.faq details').forEach((d) => {
@@ -100,6 +98,7 @@
       if (!video.muted) { video.currentTime = 0; video.play(); }
       $('#sndOff').hidden = !video.muted; $('#sndOn').hidden = video.muted;
       snd.setAttribute('aria-label', video.muted ? 'Turn sound on' : 'Turn sound off');
+      snd.setAttribute('aria-pressed', !video.muted);
     });
   }
 
