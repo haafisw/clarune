@@ -272,6 +272,9 @@ footer nav a { display: inline-block; padding: 14px 0; margin: -14px 0; } /* 44p
   .stage { height: 640px; } .stage .p-left, .stage .p-right { display: none; }
   .story { height: auto; } .story .pin { position: relative; height: auto; grid-template-columns: 1fr; padding: 100px 24px; }
   .bento { grid-template-columns: 1fr; } .t-6, .t-4, .t-3, .t-2 { grid-column: auto; }
+  /* Feature screenshots sit under the text on one-column layouts instead of over it. */
+  .tile .shot { position: relative !important; top: auto !important; right: auto !important; width: min(230px, 70%) !important; transform: none !important; margin: 30px auto -150px; }
+  .tile:hover .shot { transform: none !important; }
   .plans { grid-template-columns: 1fr 1fr; }
   .chip { display: none; }
   .sec { padding: 100px 0; }
