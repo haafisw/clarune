@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Test Clarune</title>
+<style>
+:root { --page:#f4f5f7; --card:#fff; --ink:#131417; --soft:#6b6e76; --line:rgba(0,0,0,.08); --tile:#f2f3f5; --inverse:#fff; --accent:#5b6cff; --good:#1fa971; --warn:#e8a23a; }
+@media (prefers-color-scheme: dark) { :root { --page:#0b0b0d; --card:#1b1b1f; --ink:#f2f2f4; --soft:#9c9ea6; --line:rgba(255,255,255,.09); --tile:#2a2a2e; --inverse:#131417; } }
+* { box-sizing:border-box; margin:0; }
+body { font:16px/1.45 -apple-system, system-ui, sans-serif; background:var(--page); color:var(--ink); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px 16px calc(24px + env(safe-area-inset-bottom)); -webkit-font-smoothing:antialiased; }
+main { width:100%; max-width:440px; display:grid; gap:14px; }
+.mark { width:56px; height:56px; }
+h1 { font-size:28px; letter-spacing:-.03em; line-height:1.15; margin-top:10px; }
+p { color:var(--soft); font-size:15px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; }
+ul { list-style:none; padding:0; }
+li { display:flex; gap:13px; align-items:center; padding:13px 16px; }
+li + li { border-top:1px solid var(--line); }
+li b { display:block; font-weight:600; font-size:15px; } li span { color:var(--soft); font-size:13.5px; }
+.dot { flex:none; width:24px; height:24px; border-radius:50%; background:var(--tile); display:grid; place-items:center; color:#fff; transition:background .3s; }
+.dot svg { width:12px; height:12px; opacity:0; transform:scale(.4); transition:.3s cubic-bezier(.2,1.4,.4,1); }
+.done .dot svg { opacity:1; transform:none; } .good .dot { background:var(--good); } .bad .dot { background:var(--warn); }
+#status { font-weight:600; color:var(--ink); min-height:22px; }
+.sample { padding:14px 16px; } .sample b { font-size:14px; } .sample p { font-size:13.5px; }
+#ad { display:none; border-style:dashed; }
+#clarune-test-popup { border:1.5px solid var(--warn); }
+.row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+a.button, button { font:600 16px/1 -apple-system, system-ui, sans-serif; border:0; border-radius:999px; height:50px; display:grid; place-items:center; text-decoration:none; cursor:pointer; padding:0 12px; text-align:center; }
+a.button { background:var(--ink); color:var(--inverse); } button { background:var(--card); color:var(--ink); border:1px solid var(--line); }
+.small { font-size:12.5px; text-align:center; }
+@media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="var(--ink)" d="M9.4 46.9A27 27 0 0 1 46.9 9.4Z"/><path fill="#5b6cff" d="M54.6 17.1A27 27 0 0 1 17.1 54.6Z"/></svg>
+    <h1 data-t="title"></h1>
+    <p data-t="intro" style="margin-top:6px"></p>
+  </header>
+  <p id="status" role="status"></p>
+  <ul class="card" id="list"></ul>
+  <div class="card sample" id="ad"><b data-t="adLabel"></b><p data-t="adText"></p></div>
+  <div class="card sample" id="clarune-test-popup"><b data-t="popTitle"></b><p data-t="popText"></p></div>
+  <div class="card sample" id="clarune-test-note"><p data-t="noteText"></p></div>
+  <div class="row"><button id="again" data-t="again"></button><a class="button" id="back" href="clarune://" data-t="back"></a></div>
+  <p class="small"><span data-t="menu"></span> <span data-t="privacyNote"></span></p>
+</main>
+<script>
+const words = {
+ "en": {
+  "title": "Test Clarune",
+  "intro": "This page holds a pretend ad, tracker, pop-up and note. Each Clarune blocker removes one.",
+  "testing": "Testing…",
+  "allGood": "Everything works. Safari is protected.",
+  "some": "Something isn’t on yet.",
+  "offline": "This page couldn’t load everything. Check your connection and test again.",
+  "notSafari": "Open this page in Safari. Clarune only works there.",
+  "again": "Test again",
+  "back": "Back to Clarune",
+  "ads": "Ads",
+  "privacy": "Privacy",
+  "cosmetic": "Cosmetic",
+  "personal": "Personal",
+  "yesAds": "The pretend ad is gone",
+  "noAds": "The pretend ad got through",
+  "yesPrivacy": "The pretend tracker was stopped",
+  "noPrivacy": "The pretend tracker got through",
+  "yesCosmetic": "The pretend pop-up is gone",
+  "noCosmetic": "The pretend pop-up is showing",
+  "yesPersonal": "The pretend note is hidden",
+  "noPersonal": "The pretend note is showing",
+  "fix": "Go back to Clarune to see how to fix it.",
+  "menu": "Clarune Menu is checked in the app.",
+  "adLabel": "Pretend ad",
+  "adText": "Nothing for sale here.",
+  "popTitle": "Pretend pop-up",
+  "popText": "It would like you to join a pretend newsletter.",
+  "noteText": "A pretend note, hidden by Clarune Personal.",
+  "close": "Close",
+  "privacyNote": "Nothing on this page is counted, saved or sent."
+ },
+ "es": {
+  "title": "Prueba Clarune",
+  "intro": "Esta página tiene un anuncio, un rastreador, una ventana emergente y una nota de mentira. Cada bloqueador de Clarune quita uno.",
+  "testing": "Probando…",
+  "allGood": "Todo funciona. Safari está protegido.",
+  "some": "Algo aún no está activado.",
+  "offline": "La página no pudo cargarse por completo. Revisa tu conexión y vuelve a probar.",
+  "notSafari": "Abre esta página en Safari. Clarune solo funciona ahí.",
+  "again": "Probar de nuevo",
+  "back": "Volver a Clarune",
+  "ads": "Ads",
+  "privacy": "Privacy",
+  "cosmetic": "Cosmetic",
+  "personal": "Personal",
+  "yesAds": "El anuncio de prueba ya no está",
+  "noAds": "El anuncio de prueba se coló",
+  "yesPrivacy": "El rastreador de prueba fue detenido",
+  "noPrivacy": "El rastreador de prueba se coló",
+  "yesCosmetic": "La ventana de prueba ya no está",
+  "noCosmetic": "La ventana de prueba se ve",
+  "yesPersonal": "La nota de prueba está oculta",
+  "noPersonal": "La nota de prueba se ve",
+  "fix": "Vuelve a Clarune para ver cómo arreglarlo.",
+  "menu": "Clarune Menu se comprueba en la app.",
+  "adLabel": "Anuncio de prueba",
+  "adText": "Aquí no se vende nada.",
+  "popTitle": "Ventana de prueba",
+  "popText": "Quiere que te suscribas a un boletín de mentira.",
+  "noteText": "Una nota de prueba que oculta Clarune Personal.",
+  "close": "Cerrar",
+  "privacyNote": "Nada de esta página se cuenta, se guarda ni se envía."
+ },
+ "pt-BR": {
+  "title": "Testar o Clarune",
+  "intro": "Esta página tem um anúncio, um rastreador, um pop-up e uma nota de mentirinha. Cada bloqueador do Clarune remove um.",
+  "testing": "Testando…",
+  "allGood": "Tudo funciona. O Safari está protegido.",
+  "some": "Algo ainda não está ativado.",
+  "offline": "A página não carregou por completo. Verifique sua conexão e teste de novo.",
+  "notSafari": "Abra esta página no Safari. O Clarune só funciona lá.",
+  "again": "Testar de novo",
+  "back": "Voltar ao Clarune",
+  "ads": "Ads",
+  "privacy": "Privacy",
+  "cosmetic": "Cosmetic",
+  "personal": "Personal",
+  "yesAds": "O anúncio de teste sumiu",
+  "noAds": "O anúncio de teste passou",
+  "yesPrivacy": "O rastreador de teste foi barrado",
+  "noPrivacy": "O rastreador de teste passou",
+  "yesCosmetic": "O pop-up de teste sumiu",
+  "noCosmetic": "O pop-up de teste está aparecendo",
+  "yesPersonal": "A nota de teste está oculta",
+  "noPersonal": "A nota de teste está aparecendo",
+  "fix": "Volte ao Clarune para ver como resolver.",
+  "menu": "O Clarune Menu é verificado no app.",
+  "adLabel": "Anúncio de teste",
+  "adText": "Nada à venda aqui.",
+  "popTitle": "Pop-up de teste",
+  "popText": "Ele quer que você assine um boletim de mentirinha.",
+  "noteText": "Uma nota de teste, ocultada pelo Clarune Personal.",
+  "close": "Fechar",
+  "privacyNote": "Nada nesta página é contado, salvo ou enviado."
+ },
+ "fr": {
+  "title": "Tester Clarune",
+  "intro": "Cette page contient une publicité, un traqueur, une fenêtre pop-up et une note factices. Chaque bloqueur de Clarune en retire un.",
+  "testing": "Test en cours…",
+  "allGood": "Tout fonctionne. Safari est protégé.",
+  "some": "Quelque chose n’est pas encore activé.",
+  "offline": "La page n’a pas pu se charger entièrement. Vérifiez votre connexion et recommencez.",
+  "notSafari": "Ouvrez cette page dans Safari. Clarune ne fonctionne que là.",
+  "again": "Tester à nouveau",
+  "back": "Revenir à Clarune",
+  "ads": "Ads",
+  "privacy": "Privacy",
+  "cosmetic": "Cosmetic",
+  "personal": "Personal",
+  "yesAds": "La publicité factice a disparu",
+  "noAds": "La publicité factice est passée",
+  "yesPrivacy": "Le traqueur factice a été arrêté",
+  "noPrivacy": "Le traqueur factice est passé",
+  "yesCosmetic": "La pop-up factice a disparu",
+  "noCosmetic": "La pop-up factice s’affiche",
+  "yesPersonal": "La note factice est masquée",
+  "noPersonal": "La note factice s’affiche",
+  "fix": "Revenez à Clarune pour voir comment corriger cela.",
+  "menu": "Clarune Menu est vérifié dans l’app.",
+  "adLabel": "Publicité factice",
+  "adText": "Rien à vendre ici.",
+  "popTitle": "Pop-up factice",
+  "popText": "Elle aimerait vous inscrire à une newsletter factice.",
+  "noteText": "Une note factice, masquée par Clarune Personal.",
+  "close": "Fermer",
+  "privacyNote": "Rien sur cette page n’est compté, enregistré ou envoyé."
+ },
+ "de": {
+  "title": "Clarune testen",
+  "intro": "Diese Seite enthält eine Testanzeige, einen Test-Tracker, ein Test-Pop-up und eine Testnotiz. Jeder Clarune-Blocker entfernt eines davon.",
+  "testing": "Test läuft…",
+  "allGood": "Alles funktioniert. Safari ist geschützt.",
+  "some": "Etwas ist noch nicht eingeschaltet.",
+  "offline": "Die Seite konnte nicht vollständig geladen werden. Prüfe deine Verbindung und teste erneut.",
+  "notSafari": "Öffne diese Seite in Safari. Clarune funktioniert nur dort.",
+  "again": "Erneut testen",
+  "back": "Zurück zu Clarune",
+  "ads": "Ads",
+  "privacy": "Privacy",
+  "cosmetic": "Cosmetic",
+  "personal": "Personal",
+  "yesAds": "Die Testanzeige ist weg",
+  "noAds": "Die Testanzeige kam durch",
+  "yesPrivacy": "Der Test-Tracker wurde gestoppt",
+  "noPrivacy": "Der Test-Tracker kam durch",
+  "yesCosmetic": "Das Test-Pop-up ist weg",
+  "noCosmetic": "Das Test-Pop-up ist zu sehen",
+  "yesPersonal": "Die Testnotiz ist ausgeblendet",
+  "noPersonal": "Die Testnotiz ist zu sehen",
+  "fix": "In Clarune siehst du, wie du das behebst.",
+  "menu": "Clarune Menu wird in der App geprüft.",
+  "adLabel": "Testanzeige",
+  "adText": "Hier gibt es nichts zu kaufen.",
+  "popTitle": "Test-Pop-up",
+  "popText": "Es möchte, dass du einen erfundenen Newsletter abonnierst.",
+  "noteText": "Eine Testnotiz, die Clarune Personal ausblendet.",
+  "close": "Schließen",
+  "privacyNote": "Nichts auf dieser Seite wird gezählt, gespeichert oder gesendet."
+ },
+ "ja": {
+  "title": "Claruneをテスト",
+  "intro": "このページには、見本の広告、トラッカー、ポップアップ、メモがあります。Claruneの各ブロッカーが1つずつ取り除きます。",
+  "testing": "テスト中…",
+  "allGood": "すべて正常です。Safariは保護されています。",
+  "some": "まだオンになっていないものがあります。",
+  "offline": "ページを完全に読み込めませんでした。接続を確認して、もう一度テストしてください。",
+  "notSafari": "このページをSafariで開いてください。ClaruneはSafariでのみ動作します。",
+  "again": "もう一度テスト",
+  "back": "Claruneに戻る",
+  "ads": "Ads",
+  "privacy": "Privacy",
+  "cosmetic": "Cosmetic",
+  "personal": "Personal",
+  "yesAds": "見本の広告は消えています",
+  "noAds": "見本の広告が表示されました",
+  "yesPrivacy": "見本のトラッカーを止めました",
+  "noPrivacy": "見本のトラッカーが動きました",
+  "yesCosmetic": "見本のポップアップは消えています",
+  "noCosmetic": "見本のポップアップが表示されています",
+  "yesPersonal": "見本のメモは隠れています",
+  "noPersonal": "見本のメモが表示されています",
+  "fix": "Claruneに戻ると直し方がわかります。",
+  "menu": "Clarune Menuはアプリで確認します。",
+  "adLabel": "見本の広告",
+  "adText": "何も販売していません。",
+  "popTitle": "見本のポップアップ",
+  "popText": "架空のニュースレターへの登録をお願いしています。",
+  "noteText": "Clarune Personalが隠す見本のメモです。",
+  "close": "閉じる",
+  "privacyNote": "このページでは何も集計、保存、送信しません。"
+ },
+ "zh-Hans": {
+  "title": "测试 Clarune",
+  "intro": "此页面有一个假广告、假跟踪器、假弹窗和假便签。Clarune 的每个拦截器各移除一个。",
+  "testing": "正在测试…",
+  "allGood": "一切正常。Safari 已受保护。",
+  "some": "还有项目未打开。",
+  "offline": "页面未能完整加载。请检查网络后再测试一次。",
+  "notSafari": "请在 Safari 中打开此页面。Clarune 只在 Safari 中工作。",
+  "again": "再次测试",
+  "back": "返回 Clarune",
+  "ads": "Ads",
+  "privacy": "Privacy",
+  "cosmetic": "Cosmetic",
+  "personal": "Personal",
+  "yesAds": "假广告已移除",
+  "noAds": "假广告没有被拦截",
+  "yesPrivacy": "假跟踪器已被阻止",
+  "noPrivacy": "假跟踪器没有被拦截",
+  "yesCosmetic": "假弹窗已移除",
+  "noCosmetic": "假弹窗仍在显示",
+  "yesPersonal": "假便签已隐藏",
+  "noPersonal": "假便签仍在显示",
+  "fix": "返回 Clarune 查看解决方法。",
+  "menu": "Clarune Menu 在 App 中检查。",
+  "adLabel": "假广告",
+  "adText": "这里什么都不卖。",
+  "popTitle": "假弹窗",
+  "popText": "它想请你订阅一份并不存在的简报。",
+  "noteText": "由 Clarune Personal 隐藏的假便签。",
+  "close": "关闭",
+  "privacyNote": "此页面不会统计、保存或发送任何内容。"
+ },
+ "id": {
+  "title": "Uji Clarune",
+  "intro": "Halaman ini berisi iklan, pelacak, pop-up, dan catatan pura-pura. Setiap pemblokir Clarune menghapus satu.",
+  "testing": "Menguji…",
+  "allGood": "Semuanya berfungsi. Safari terlindungi.",
+  "some": "Ada yang belum aktif.",
+  "offline": "Halaman tidak termuat lengkap. Periksa koneksi lalu uji lagi.",
+  "notSafari": "Buka halaman ini di Safari. Clarune hanya bekerja di sana.",
+  "again": "Uji lagi",
+  "back": "Kembali ke Clarune",
+  "ads": "Ads",
+  "privacy": "Privacy",
+  "cosmetic": "Cosmetic",
+  "personal": "Personal",
+  "yesAds": "Iklan pura-pura sudah hilang",
+  "noAds": "Iklan pura-pura lolos",
+  "yesPrivacy": "Pelacak pura-pura dihentikan",
+  "noPrivacy": "Pelacak pura-pura lolos",
+  "yesCosmetic": "Pop-up pura-pura sudah hilang",
+  "noCosmetic": "Pop-up pura-pura masih tampil",
+  "yesPersonal": "Catatan pura-pura tersembunyi",
+  "noPersonal": "Catatan pura-pura masih tampil",
+  "fix": "Kembali ke Clarune untuk melihat cara memperbaikinya.",
+  "menu": "Clarune Menu diperiksa di app.",
+  "adLabel": "Iklan pura-pura",
+  "adText": "Tidak ada yang dijual di sini.",
+  "popTitle": "Pop-up pura-pura",
+  "popText": "Ia ingin Anda berlangganan buletin pura-pura.",
+  "noteText": "Catatan pura-pura, disembunyikan oleh Clarune Personal.",
+  "close": "Tutup",
+  "privacyNote": "Tidak ada yang dihitung, disimpan, atau dikirim di halaman ini."
+ }
+};
+const asked = new URLSearchParams(location.search).get('lang');
+const pick = (code) => words[code] ? code : Object.keys(words).find((k) => k.split('-')[0] === (code || '').split('-')[0]);
+const language = pick(asked) || (navigator.languages || []).map(pick).find(Boolean) || 'en';
+const t = words[language];
+document.documentElement.lang = language;
+document.title = t.title;
+document.querySelectorAll('[data-t]').forEach((e) => { e.textContent = t[e.dataset.t]; });
+
+const names = ['ads', 'privacy', 'cosmetic', 'personal'];
+const capital = (s) => s[0].toUpperCase() + s.slice(1);
+const list = document.getElementById('list');
+const rows = Object.fromEntries(names.map((name) => {
+  const row = document.createElement('li');
+  row.innerHTML = '<i class="dot"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path/></svg></i><div><b></b><span></span></div>';
+  row.querySelector('b').textContent = 'Clarune ' + t[name];
+  row.querySelector('span').textContent = t.testing;
+  list.append(row);
+  return [name, row];
+}));
+
+// A fresh address each time, so an earlier copy in Safari's cache can't answer for it.
+const load = (file) => new Promise((done) => {
+  const script = document.createElement('script');
+  script.src = file + '?' + Date.now();
+  script.onload = script.onerror = done;
+  setTimeout(done, 6000);
+  document.head.append(script);
+});
+const hidden = (id) => getComputedStyle(document.getElementById(id)).display === 'none';
+
+async function test() {
+  const status = document.getElementById('status');
+  status.textContent = t.testing;
+  await Promise.all(['control.js', 'banner.js', 'tracker.js'].map(load));
+  await new Promise((done) => setTimeout(done, 500));
+  if (!window.claruneControl) { status.textContent = t.offline; names.forEach((n) => { rows[n].querySelector('span').textContent = '–'; }); return; }
+  const passed = { ads: !window.clarunePretendAd, privacy: !window.clarunePretendTracker, cosmetic: hidden('clarune-test-popup'), personal: hidden('clarune-test-note') };
+  if (!passed.ads) document.getElementById('ad').style.display = 'block';
+  for (const name of names) {
+    const row = rows[name], ok = passed[name];
+    row.querySelector('path').setAttribute('d', ok ? 'M2 6.5 5 9.5 10 3' : 'M6 2v5M6 10v.01');
+    row.querySelector('span').textContent = t[(ok ? 'yes' : 'no') + capital(name)];
+    row.classList.add('done', ok ? 'good' : 'bad');
+    await new Promise((done) => setTimeout(done, 130));
+  }
+  const good = names.filter((n) => passed[n]);
+  document.getElementById('back').href = 'clarune://test?passed=' + good.join(',');
+  const other = /CriOS|FxiOS|EdgiOS|DuckDuckGo|OPR|Chrome|Firefox|Edg/.test(navigator.userAgent);
+  status.textContent = good.length === names.length ? t.allGood : other ? t.notSafari : t.some + ' ' + t.fix;
+}
+document.getElementById('again').onclick = () => location.reload();
+test();
+</script>
+</body>
+</html>
